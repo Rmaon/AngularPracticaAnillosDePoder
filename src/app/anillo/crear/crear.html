@@ -1,0 +1,67 @@
+<p-toast />
+ <div class="barraBusqueda">
+     <div class="acciones">
+    <table>
+        <tr>
+            <td><button routerLink="/buscar" id="buscarAnillo">Buscar Anillo</button></td>
+            <td><button routerLink="/crear">Crear Anillo</button></td>
+        </tr>
+    </table>
+    </div>
+    </div>
+
+
+<div class="crear-anillo-container">
+  <h2>Forjar un Nuevo Anillo</h2>
+
+  <form [formGroup]="formulario" (ngSubmit)="crearAnillo()">
+    
+    <div class="form-field">
+      <label>Nombre del Anillo</label>
+      <input pInputText type="text" formControlName="nombre" placeholder="Ej: Vilya, Narya, Nenya">
+      
+      @if (formulario.get('nombre')?.invalid && formulario.get('nombre')?.touched) {
+        <small class="error">El nombre es obligatorio y debe tener al menos 3 caracteres</small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label>Portador</label>
+      <input pInputText type="text" formControlName="portador" placeholder="Nombre del portador">
+      
+      @if (formulario.get('portador')?.invalid && formulario.get('portador')?.touched) {
+        <small class="error">El portador es obligatorio (mínimo 3 caracteres)</small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label>Raza</label>
+      <p-select [options]="razasDisdponibles" formControlName="raza" placeholder="Selecciona una raza"></p-select>
+      
+      @if (formulario.get('raza')?.invalid && formulario.get('raza')?.touched) {
+        <small class="error">Debes seleccionar una raza</small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label>Poder</label>
+      <textarea pTextarea formControlName="poder" rows="4" placeholder="Describe el poder del anillo..."></textarea>
+      
+      @if (formulario.get('poder')?.invalid && formulario.get('poder')?.touched) {
+        <small class="error">El poder es obligatorio (mínimo 10 caracteres)</small>
+      }
+    </div>
+
+    <div class="form-field">
+      <label>Nivel de Corrupción: {{ formulario.get('corrupcion')?.value }}</label>
+      <p-slider formControlName="corrupcion" [min]="0" [max]="100"></p-slider>
+    </div>
+
+    <div class="form-actions">
+      <p-button type="button" (click)="crearAnillo()" [disabled]="formulario.invalid" label="Crear Anillo" icon="pi pi-check" />
+      <p-button type="button" severity="secondary" (click)="limpiar()" label="Limpiar" icon="pi pi-times" />
+      <p-button type="button" severity="info" routerLink="/detalle" label="Ver Anillos" icon="pi pi-list" />
+    </div>
+    
+  </form>
+</div>

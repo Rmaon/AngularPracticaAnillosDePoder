@@ -1,0 +1,174 @@
+<div class="barraBusqueda">
+    <div class="acciones">
+        <table>
+            <tr>
+                <td><button routerLink="/busquedaRazas" id="buscarRaza">Buscar Raza</button></td>
+                <td><button routerLink="/crearRaza">Crear Raza</button></td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="busqueda-razas-container">
+  <h2>Buscador de Razas de la Tierra Media</h2>
+
+  <!-- Filtros de búsqueda -->
+  <div class="filtros-container">
+    <div class="filtros-grid">
+      <div class="filtro-item">
+        <label>Nombre</label>
+        <p-iconfield iconPosition="left">
+          <p-inputicon styleClass="pi pi-search" />
+          <input 
+            type="text" 
+            pInputText 
+            [(ngModel)]="filtroNombre"
+            (input)="aplicarFiltros()"
+            placeholder="Buscar por nombre..."
+          />
+        </p-iconfield>
+      </div>
+
+      <div class="filtro-item">
+        <label>Región</label>
+        <p-iconfield iconPosition="left">
+          <p-inputicon styleClass="pi pi-map-marker" />
+          <input 
+            type="text" 
+            pInputText 
+            [(ngModel)]="filtroRegion"
+            (input)="aplicarFiltros()"
+            placeholder="Buscar por región..."
+          />
+        </p-iconfield>
+      </div>
+
+      <div class="filtro-item">
+        <label>Longevidad</label>
+        <p-iconfield iconPosition="left">
+          <p-inputicon styleClass="pi pi-clock" />
+          <input 
+            type="text" 
+            pInputText 
+            [(ngModel)]="filtroLongevidad"
+            (input)="aplicarFiltros()"
+            placeholder="Buscar por longevidad..."
+          />
+        </p-iconfield>
+      </div>
+
+      <div class="filtro-item">
+        <label>Descripción</label>
+        <p-iconfield iconPosition="left">
+          <p-inputicon styleClass="pi pi-align-left" />
+          <input 
+            type="text" 
+            pInputText 
+            [(ngModel)]="filtroDescripcion"
+            (input)="aplicarFiltros()"
+            placeholder="Buscar en descripción..."
+          />
+        </p-iconfield>
+      </div>
+    </div>
+
+    <div class="filtros-acciones">
+      <p-button 
+        label="Limpiar filtros" 
+        icon="pi pi-filter-slash" 
+        (onClick)="limpiarFiltros()"
+        severity="secondary"
+        [disabled]="!tieneFiltrosActivos()"
+      />
+      <p-badge 
+        [value]="razasFiltradas.length + ' resultados'" 
+        severity="info"
+      />
+    </div>
+  </div>
+
+  <!-- Tabla de resultados -->
+  <div class="tabla-container">
+    <p-table 
+      [value]="razasFiltradas" 
+      [paginator]="true" 
+      [rows]="5"
+      [showCurrentPageReport]="true"
+      currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} razas"
+      [rowsPerPageOptions]="[5, 10, 20]"
+      styleClass="p-datatable-striped"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Longevidad</th>
+          <th>Región Principal</th>
+          <th style="text-align: center;">Afinidad Mágica</th>
+          <th>Nivel de Corrupción</th>
+        </tr>
+      </ng-template>
+      
+      <ng-template pTemplate="body" let-raza>
+        <tr>
+          <td>
+            <strong class="raza-nombre">{{ raza.nombre }}</strong>
+          </td>
+          <td>
+            <span class="descripcion-text">{{ raza.descripcion }}</span>
+          </td>
+          <td>
+            <p-tag 
+              [value]="raza.longevidad" 
+              [severity]="raza.longevidad === 'Inmortal' ? 'success' : 'info'"
+              icon="pi pi-clock"
+            />
+          </td>
+          <td>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <i class="pi pi-map-marker" style="color: var(--p-primary-color);"></i>
+              <span>{{ raza.regionPrincipal }}</span>
+            </div>
+          </td>
+          <td style="text-align: center;">
+            <i 
+              [class]="raza.afinidadMagica ? 'pi pi-check-circle' : 'pi pi-times-circle'"
+              [style.color]="raza.afinidadMagica ? '#22c55e' : '#ef4444'"
+              style="font-size: 1.5rem;"
+            ></i>
+          </td>
+          <td>
+            <div class="corrupcion-container">
+              <p-progressbar 
+                [value]="raza.nivelCorrupcion" 
+                [showValue]="false"
+                [style]="{ height: '1.5rem', 'background-color': '#e0e0e0' }"
+              />
+              <span class="corrupcion-valor">{{ raza.nivelCorrupcion }}%</span>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6" style="text-align: center;">
+            <div class="empty-state">
+              <i class="pi pi-search" style="font-size: 3rem; color: #9e9e9e;"></i>
+              <p style="margin-top: 1rem; color: #666;">No se encontraron razas con los filtros aplicados</p>
+              <p-button 
+                label="Limpiar filtros" 
+                icon="pi pi-filter-slash" 
+                (onClick)="limpiarFiltros()"
+                severity="secondary"
+                styleClass="mt-2"
+              />
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  
+</div>
