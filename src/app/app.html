@@ -10,9 +10,16 @@
     <div class="acciones">
       <button routerLink="/verRazas">Ver Razas</button>
       <button routerLink="/detalle">Ver Anillos</button>
+      <button routerLink="/personajes">Personajes</button>
+      <button routerLink="/Portadores">Portadores</button>
     </div>
   </div>
 </header>
 
+<!-- @for (item of paises; track item.name.common) {
+  <li>{{ item.name.common }}</li>
+} @empty {
+  <li></li>
+} -->
 
 <router-outlet />

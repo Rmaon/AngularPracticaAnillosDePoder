@@ -1,0 +1,6 @@
+<div class="card flex justify-center gap-2">
+    <p-toast />
+    <p-confirmpopup />
+    <p-button (onClick)="confirm1($event)" [label]="this.config.message1" [outlined]="true" />
+    <p-button (onClick)="confirm2($event)" label="Delete" severity="danger" [outlined]="true" />
+</div>

@@ -5,6 +5,8 @@ import { Crear } from './anillo/crear/crear';
 import { DetalleRaza } from './raza/crearRaza/crearRaza';
 import { BusquedaRazas } from './raza/busqueda-razas/busqueda-razas';
 import { VerRazas } from './raza/ver-razas/ver-razas';
+import { BuscarPersonaje } from './personajes/buscar-personaje/buscar-personaje';
+import { PortadoresComponent } from './portadores-component/portadores-component';
 
 export const routes: Routes = [
     { path: 'detalle', component: Detalle },
@@ -12,5 +14,7 @@ export const routes: Routes = [
     { path: 'crear', component: Crear },
     { path: 'verRazas', component: VerRazas },
     { path: 'crearRaza', component: DetalleRaza },
-    { path: 'busquedaRazas', component: BusquedaRazas }
+    { path: 'busquedaRazas', component: BusquedaRazas },
+    { path: 'personajes', component: BuscarPersonaje },
+    {path: 'Portadores', component: PortadoresComponent }
 ];
