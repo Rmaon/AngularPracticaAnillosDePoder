@@ -1,0 +1,96 @@
+<p-toast position="top-center" />
+
+@if (estado() === 'inicio') {
+  <div class="pantalla pantalla-inicio">
+    <div class="card">
+      <h1>El Saber del Anillo</h1>
+      <p class="subtitulo">
+        Responde <strong>5 preguntas seguidas</strong> para demostrar tu valía.<br />
+        Un solo fallo y todo se perderá.
+      </p>
+      <div class="reglas">
+        <div class="regla verde">5 aciertos consecutivos = Victoria</div>
+        <div class="regla rojo">1 fallo = Derrota inmediata</div>
+        <div class="regla">Sin preguntas repetidas por partida</div>
+      </div>
+      <p-button label="Comenzar" size="large" (onClick)="iniciarPartida()" styleClass="w-full" />
+      <p-button label="Ver estadísticas" severity="secondary" [outlined]="true" (onClick)="irAEstadisticas()" styleClass="w-full mt-2" />
+    </div>
+  </div>
+}
+
+
+@if (estado() === 'jugando' || estado() === 'respondiendo') {
+  <div class="pantalla pantalla-juego">
+    <div class="juego-header">
+      <span>Pregunta {{ numeroPreguntaActual() }} de {{ maxPreguntas }}</span>
+      <span>{{ partidaActual()?.numeroCorrectas ?? 0 }} / {{ maxPreguntas }} correctas</span>
+    </div>
+
+    <p-progressbar [value]="progresoBarValue()" [showValue]="false" styleClass="barra" color="#c9aa71" />
+
+    @if (cargando()) {
+      <div class="cargando">Cargando pregunta...</div>
+    }
+
+    @if (!cargando() && preguntaActual()) {
+      <div class="pregunta-card">
+        <h2>{{ preguntaActual()!.pregunta }}</h2>
+        <p-divider />
+        <div class="respuestas">
+          @for (resp of respuestasOrdenadas(); track resp.numero) {
+            <button
+              class="btn-respuesta"
+              [class.correcta]="estado() === 'respondiendo' && resp.numero === respuestaSeleccionada() && resultadoRespuesta() === true"
+              [class.incorrecta]="estado() === 'respondiendo' && resp.numero === respuestaSeleccionada() && resultadoRespuesta() === false"
+              [class.deshabilitada]="estado() === 'respondiendo' && resp.numero !== respuestaSeleccionada()"
+              [disabled]="estado() === 'respondiendo'"
+              (click)="seleccionarRespuesta(resp.numero)"
+            >
+              <span class="num">{{ resp.numero }}</span>
+              <span>{{ resp.texto }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}
+
+@if (estado() === 'victoria') {
+  <div class="pantalla pantalla-fin victoria">
+    <div class="card">
+      <div class="fin-badge verde">Victoria</div>
+      <h1>¡Enhorabuena!</h1>
+      <p>Has respondido <strong>{{ partidaActual()?.numeroCorrectas ?? 0 }}</strong> preguntas correctas seguidas.</p>
+      <div class="estrellas">
+        @for (i of [1,2,3,4,5]; track i) {
+          <span class="estrella" [class.activa]="i <= (partidaActual()?.numeroCorrectas ?? 0)">★</span>
+        }
+      </div>
+      <div class="acciones-fin">
+        <p-button label="Jugar de nuevo" (onClick)="iniciarPartida()" />
+        <p-button label="Ver estadísticas" severity="secondary" [outlined]="true" (onClick)="irAEstadisticas()" />
+      </div>
+    </div>
+  </div>
+}
+
+@if (estado() === 'derrota') {
+  <div class="pantalla pantalla-fin derrota">
+    <div class="card">
+      <div class="fin-badge rojo">Derrota</div>
+      <h1>El Señor Oscuro ha vencido</h1>
+      <p>Llegaste a la pregunta <strong>{{ numeroPreguntaActual() }}</strong> con <strong>{{ partidaActual()?.numeroCorrectas ?? 0 }}</strong> aciertos.</p>
+      <div class="estrellas">
+        @for (i of [1,2,3,4,5]; track i) {
+          <span class="estrella" [class.activa]="i <= (partidaActual()?.numeroCorrectas ?? 0)">★</span>
+        }
+      </div>
+      <div class="acciones-fin">
+        <p-button label="Intentar de nuevo" severity="danger" (onClick)="iniciarPartida()" />
+        <p-button label="Ver estadísticas" severity="secondary" [outlined]="true" (onClick)="irAEstadisticas()" />
+      </div>
+    </div>
+  </div>
+}

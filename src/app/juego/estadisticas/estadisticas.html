@@ -1,0 +1,100 @@
+<p-confirmDialog />
+
+<div class="estadisticas-container">
+  <div class="estadisticas-header">
+    <p-button label="Volver" severity="secondary" [outlined]="true" (onClick)="volverAlJuego()" />
+    <h1>Estadísticas</h1>
+    <div class="header-right">
+      @if (totalPartidas > 0) {
+        <p-button label="Limpiar historial" severity="danger" [outlined]="true" (onClick)="confirmarLimpiar($event)" />
+      }
+    </div>
+  </div>
+
+  <p-divider />
+
+  @if (totalPartidas === 0) {
+    <div class="sin-partidas">
+      <h2>Aún no has jugado ninguna partida</h2>
+      <p>Acepta el desafío del Señor Oscuro y demuestra tu conocimiento de la Tierra Media.</p>
+      <p-button label="Jugar ahora" (onClick)="volverAlJuego()" />
+    </div>
+  } @else {
+    <div class="resumen-cards">
+      <div class="resumen-card">
+        <div class="resumen-valor">{{ totalPartidas }}</div>
+        <div class="resumen-label">Partidas</div>
+      </div>
+      <div class="resumen-card">
+        <div class="resumen-valor verde">{{ victorias }}</div>
+        <div class="resumen-label">Victorias</div>
+      </div>
+      <div class="resumen-card">
+        <div class="resumen-valor rojo">{{ derrotas }}</div>
+        <div class="resumen-label">Derrotas</div>
+      </div>
+      <div class="resumen-card">
+        <div class="resumen-valor" [class.verde]="porcentajeVictorias >= 50" [class.rojo]="porcentajeVictorias < 50">
+          {{ porcentajeVictorias }}%
+        </div>
+        <div class="resumen-label">% Victorias</div>
+      </div>
+      <div class="resumen-card">
+        <div class="resumen-valor dorado">{{ mediaCorrectas }}</div>
+        <div class="resumen-label">Media aciertos</div>
+      </div>
+      <div class="resumen-card">
+        <div class="resumen-valor dorado">{{ mejorRacha }}</div>
+        <div class="resumen-label">Mejor racha</div>
+      </div>
+    </div>
+
+    <div class="estadisticas-cuerpo">
+      <div class="grafico-card">
+        <h3>Resultados globales</h3>
+        <div class="grafico-wrapper">
+          <svg width="200" height="200" viewBox="0 0 220 220">
+            <circle cx="110" cy="110" r="70" fill="none" stroke="#3d2e10" stroke-width="28" />
+            <circle cx="110" cy="110" r="70" fill="none" stroke="#ef4444" stroke-width="28"
+              stroke-dasharray="439.82" [attr.stroke-dashoffset]="donutDerrotasOffset"
+              transform="rotate(-90 110 110)" />
+            <circle cx="110" cy="110" r="70" fill="none" stroke="#22c55e" stroke-width="28"
+              stroke-dasharray="439.82" [attr.stroke-dashoffset]="donutVictoriasOffset"
+              transform="rotate(-90 110 110)" />
+            <text x="110" y="104" text-anchor="middle" fill="#c9aa71" font-size="26" font-weight="bold">{{ porcentajeVictorias }}%</text>
+            <text x="110" y="124" text-anchor="middle" fill="#a8956f" font-size="12">victorias</text>
+          </svg>
+        </div>
+        <div class="grafico-leyenda">
+          <span class="leyenda-item"><span class="dot verde"></span> Victorias: {{ victorias }}</span>
+          <span class="leyenda-item"><span class="dot rojo"></span> Derrotas: {{ derrotas }}</span>
+        </div>
+      </div>
+
+      <div class="historial-card">
+        <h3>Historial</h3>
+        <p-table [value]="historial" [paginator]="historial.length > 10" [rows]="10" [stripedRows]="true">
+          <ng-template #header>
+            <tr>
+              <th>Fecha</th>
+              <th style="text-align:center">Resultado</th>
+              <th style="text-align:center">Aciertos</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-partida>
+            <tr>
+              <td>{{ formatearFecha(partida.fecha) }}</td>
+              <td style="text-align:center">
+                <p-tag [value]="getLabelResultado(partida.resultado)" [severity]="getSeverityResultado(partida.resultado)" />
+              </td>
+              <td style="text-align:center"><strong>{{ partida.correctas }}</strong> / {{ partida.totalPreguntas }}</td>
+            </tr>
+          </ng-template>
+          <ng-template #emptymessage>
+            <tr><td colspan="3" style="text-align:center;color:#888">Sin registros</td></tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+  }
+</div>

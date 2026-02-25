@@ -14,7 +14,7 @@ import { Observable } from 'rxjs';
     private apiESDLA = environment.apiESDLA;
 
     obtenerPersonajes(): Observable<any[]> {
-      return this.http.get<any[]>(`${this.apiESDLA}personajes`);
+      return this.http.get<any[]>(`${this.apiESDLA}listaPersonajes`);
     }
 }
 

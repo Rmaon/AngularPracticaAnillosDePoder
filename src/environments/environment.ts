@@ -1,5 +1,5 @@
 export const environment = {
 
     baseUrl: 'https://restcountries.com/v3.1',
-    apiESDLA: 'https://localhost:8082/api/'
+    apiESDLA: 'http://localhost:8082/api/'
 };

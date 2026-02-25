@@ -1,0 +1,156 @@
+.estadisticas-container {
+  min-height: calc(100vh - 300px);
+  background: linear-gradient(135deg, #1a0a00 0%, #2d1500 50%, #1a0a00 100%);
+  padding: 2rem 3rem;
+  color: #d4c5a9;
+}
+
+.estadisticas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.estadisticas-header h1 {
+  color: #c9aa71;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 180px;
+}
+
+/* Sin partidas */
+.sin-partidas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  gap: 1rem;
+}
+
+.sin-partidas h2 { color: #c9aa71; font-size: 1.5rem; }
+.sin-partidas p  { color: #a8956f; max-width: 480px; }
+
+/* Resumen */
+.resumen-cards {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.resumen-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid #5a4a30;
+  border-radius: 12px;
+  padding: 1.25rem 0.75rem;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+
+.resumen-card:hover { border-color: #c9aa71; }
+
+.resumen-valor {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #f5f5f5;
+}
+
+.resumen-valor.verde  { color: #22c55e; }
+.resumen-valor.rojo   { color: #ef4444; }
+.resumen-valor.dorado { color: #c9aa71; }
+
+.resumen-label {
+  font-size: 0.78rem;
+  color: #a8956f;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 0.3rem;
+}
+
+/* Cuerpo */
+.estadisticas-cuerpo {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.grafico-card,
+.historial-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid #5a4a30;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.grafico-card h3,
+.historial-card h3 {
+  color: #c9aa71;
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+}
+
+.grafico-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.grafico-leyenda {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.dot.verde { background: #22c55e; }
+.dot.rojo  { background: #ef4444; }
+
+/* Tabla */
+:host ::ng-deep .p-datatable { background: transparent; color: #d4c5a9; }
+:host ::ng-deep .p-datatable .p-datatable-thead > tr > th {
+  background: rgba(201,170,113,0.12);
+  color: #c9aa71;
+  border-color: #5a4a30;
+}
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr > td {
+  border-color: #3d2e10;
+  color: #d4c5a9;
+}
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr:hover > td {
+  background: rgba(201,170,113,0.07);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .resumen-cards { grid-template-columns: repeat(3, 1fr); }
+  .estadisticas-cuerpo { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .estadisticas-container { padding: 1.5rem; }
+  .resumen-cards { grid-template-columns: repeat(2, 1fr); }
+  .estadisticas-header { flex-direction: column; text-align: center; }
+  .header-right { justify-content: center; }
+}

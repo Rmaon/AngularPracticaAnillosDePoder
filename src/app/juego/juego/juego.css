@@ -1,0 +1,223 @@
+:host {
+  --gold:     #c9aa71;
+  --gold-dim: #5a4a30;
+  --bg:       #1a0a00;
+  --bg2:      #2d1500;
+  --text:     #d4c5a9;
+  --verde:    #22c55e;
+  --rojo:     #ef4444;
+}
+
+.pantalla {
+  min-height: calc(100vh - 300px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 50%, var(--bg) 100%);
+}
+
+.card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--gold-dim);
+  border-radius: 14px;
+  padding: 2.5rem 3rem;
+  text-align: center;
+  max-width: 540px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.card h1 {
+  color: var(--gold);
+  font-size: 2rem;
+  margin: 0;
+}
+
+.subtitulo {
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── Reglas ── */
+.reglas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.regla {
+  padding: 0.5rem 0.9rem;
+  background: rgba(201,170,113,0.07);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.9rem;
+  border-left: 3px solid var(--gold-dim);
+}
+
+.regla.verde { border-left-color: var(--verde); color: var(--verde); }
+.regla.rojo  { border-left-color: var(--rojo);  color: var(--rojo); }
+
+.pantalla-juego {
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.juego-header {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--gold);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.barra {
+  width: 100%;
+  max-width: 680px;
+}
+
+.cargando {
+  color: var(--gold);
+  font-size: 1rem;
+  padding: 3rem;
+  letter-spacing: 0.03em;
+}
+
+.pregunta-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--gold-dim);
+  border-radius: 14px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 680px;
+}
+
+.pregunta-card h2 {
+  color: #f0f0f0;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  margin: 0 0 0.5rem;
+}
+
+/* ── Respuestas ── */
+.respuestas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.btn-respuesta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: rgba(201,170,113,0.06);
+  border: 1px solid var(--gold-dim);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.btn-respuesta:hover:not(:disabled) {
+  background: rgba(201,170,113,0.16);
+  border-color: var(--gold);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-respuesta:disabled { cursor: not-allowed; }
+
+.num {
+  background: var(--gold);
+  color: #1a0a00;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.btn-respuesta.correcta {
+  background: rgba(34,197,94,0.15) !important;
+  border-color: var(--verde) !important;
+  color: var(--verde) !important;
+}
+.btn-respuesta.correcta .num { background: var(--verde); color: #fff; }
+
+.btn-respuesta.incorrecta {
+  background: rgba(239,68,68,0.15) !important;
+  border-color: var(--rojo) !important;
+  color: var(--rojo) !important;
+}
+.btn-respuesta.incorrecta .num { background: var(--rojo); color: #fff; }
+
+.btn-respuesta.deshabilitada { opacity: 0.3; }
+
+.pantalla-fin.victoria {
+  background: linear-gradient(135deg, #071a00 0%, #102805 50%, #071a00 100%);
+}
+.pantalla-fin.victoria .card { border-color: var(--verde); }
+
+.pantalla-fin.derrota {
+  background: linear-gradient(135deg, #1a0000 0%, #2e0404 50%, #1a0000 100%);
+}
+.pantalla-fin.derrota .card { border-color: var(--rojo); }
+
+.fin-badge {
+  display: inline-block;
+  padding: 0.35rem 1.2rem;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  align-self: center;
+}
+.fin-badge.verde { background: rgba(34,197,94,0.15); color: var(--verde); border: 1px solid var(--verde); }
+.fin-badge.rojo  { background: rgba(239,68,68,0.15);  color: var(--rojo);  border: 1px solid var(--rojo); }
+
+.estrellas {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.estrella {
+  font-size: 1.8rem;
+  color: #3a3a3a;
+  transition: color 0.3s;
+  line-height: 1;
+}
+
+.estrella.activa {
+  color: #f59e0b;
+  text-shadow: 0 0 8px rgba(245,158,11,0.5);
+}
+
+.acciones-fin {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 580px) {
+  .respuestas { grid-template-columns: 1fr; }
+  .card { padding: 1.5rem; }
+  .card h1 { font-size: 1.6rem; }
+}

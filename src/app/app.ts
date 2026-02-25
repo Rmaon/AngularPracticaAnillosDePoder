@@ -1,14 +1,11 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
-import { environment } from '../environments/environment';
 import { PaisesService } from './servicios/paises-service';
-import { ConfirmarPopupsComponent } from './modales/confirmar_popups/confirmar_popups';
-import { PadrePopUp } from "./padre-pop-up/padre-pop-up";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, ButtonModule, RouterLink, ConfirmarPopupsComponent, PadrePopUp],
+  imports: [RouterOutlet, ButtonModule, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

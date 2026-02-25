@@ -7,6 +7,8 @@ import { BusquedaRazas } from './raza/busqueda-razas/busqueda-razas';
 import { VerRazas } from './raza/ver-razas/ver-razas';
 import { BuscarPersonaje } from './personajes/buscar-personaje/buscar-personaje';
 import { PortadoresComponent } from './portadores-component/portadores-component';
+import { JuegoComponent } from './juego/juego/juego';
+import { EstadisticasComponent } from './juego/estadisticas/estadisticas';
 
 export const routes: Routes = [
     { path: 'detalle', component: Detalle },
@@ -16,5 +18,7 @@ export const routes: Routes = [
     { path: 'crearRaza', component: DetalleRaza },
     { path: 'busquedaRazas', component: BusquedaRazas },
     { path: 'personajes', component: BuscarPersonaje },
-    {path: 'Portadores', component: PortadoresComponent }
+    { path: 'Portadores', component: PortadoresComponent },
+    { path: 'juego', component: JuegoComponent },
+    { path: 'estadisticas', component: EstadisticasComponent },
 ];
