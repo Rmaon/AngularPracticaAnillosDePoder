@@ -6,16 +6,33 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
+export class PersonajesService {
 
-  export class PersonajesService {
-  
+  private apiESDLA = environment.apiESDLA;
+
   constructor(private http: HttpClient) {}
 
-    private apiESDLA = environment.apiESDLA;
+  obtenerPersonajes(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiESDLA}listaPersonajes`);
+  }
 
-    obtenerPersonajes(): Observable<any[]> {
-      return this.http.get<any[]>(`${this.apiESDLA}listaPersonajes`);
-    }
+  obtenerPersonaje(id: number): Observable<any> {
+    return this.http.get<any>(`${this.apiESDLA}obtenerPersonaje/${id}`);
+  }
+
+  actualizarPersonaje(id: number, personaje: any): Observable<any> {
+    return this.http.put<any>(`${this.apiESDLA}actualizarPersonaje/${id}`, personaje);
+  }
+
+  bajaLogica(id: number): Observable<any> {
+    return this.http.put<any>(`${this.apiESDLA}bajaLogica/${id}`, {});
+  }
+
+  bajaFisica(id: number): Observable<any> {
+    return this.http.delete<any>(`${this.apiESDLA}bajaFisica/${id}`);
+  }
+
+  reactivar(id: number): Observable<any> {
+    return this.http.put<any>(`${this.apiESDLA}reactivar/${id}`, {});
+  }
 }
-
-

@@ -1,33 +1,89 @@
+<p-toast position="top-center" />
+<p-confirmDialog />
+
 <div class="tablaPersonajes">
-<table>
-    <tr>
-        <th>
-            Nombre
-        </th>
-        <th>
-            Raza
-        </th>
-        <th>
-            Fecha Nacimiento
-        </th>
-        <th>
-            Acciones
-        </th>
-    </tr>
-    
+  <h2>Personajes</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Raza</th>
+        <th>Fecha Nacimiento</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of personajes; track item.id) {
 
-@for (item of personajes; track item.id) {
-    <tr>
-    <td>{{item.nombre}}</td>
-    <td>{{item.raza}}</td>
-    <td>{{item.fechaNacimiento}}</td>
-    <td><input type ="button" id="btnEditar" (click)="editar(item.id)"  value ="Editar"></td>
-    
-    
-    </tr>
-} @empty {
-<li>no hay</li>
-}
+        <!-- Fila principal -->
+        <tr [class.dado-de-baja]="item.fechaBaja" [class.editando]="personajeEditandoId === item.id">
+          <td>{{ item.nombre }}</td>
+          <td>{{ item.raza }}</td>
+          <td>{{ item.fechaNacimiento }}</td>
+          <td>
+            @if (item.fechaBaja) {
+              <span class="badge baja">Baja</span>
+            } @else {
+              <span class="badge activo">Activo</span>
+            }
+          </td>
+          <td class="acciones">
+            <input type="button"
+              [value]="personajeEditandoId === item.id ? 'Cerrar' : 'Editar'"
+              [class.btn-cerrar]="personajeEditandoId === item.id"
+              (click)="editar(item)" />
 
-</table>
+            @if (item.fechaBaja) {
+              <input type="button" class="btn-reactivar" (click)="confirmarBajaOReactivar(item)" value="Reactivar" />
+            } @else {
+              <input type="button" class="btn-baja-logica" (click)="confirmarBajaOReactivar(item)" value="Baja lógica" />
+            }
+
+            <input type="button" class="btn-baja-fisica" (click)="confirmarBajaFisica(item)" value="Baja física" />
+          </td>
+        </tr>
+
+        <!-- Panel de edición inline (se despliega debajo de la fila) -->
+        @if (personajeEditandoId === item.id) {
+          <tr class="fila-edicion">
+            <td colspan="5">
+              <div class="panel-edicion">
+                <h3>Editar personaje</h3>
+                <div class="form-grid">
+                  <div class="campo">
+                    <label>Nombre</label>
+                    <input type="text" [(ngModel)]="formEdicion.nombre" placeholder="Nombre" />
+                  </div>
+                  <div class="campo">
+                    <label>Raza</label>
+                    <select [(ngModel)]="formEdicion.raza">
+                      @for (raza of razasDisponibles; track raza) {
+                        <option [value]="raza">{{ raza }}</option>
+                      }
+                    </select>
+                  </div>
+                  <div class="campo">
+                    <label>Fecha de nacimiento</label>
+                    <input type="date" [(ngModel)]="formEdicion.fechaNacimiento" />
+                  </div>
+                  <div class="campo">
+                    <label>Nivel de corrupción (0-100)</label>
+                    <input type="number" [(ngModel)]="formEdicion.nivelCorrupcion" min="0" max="100" />
+                  </div>
+                </div>
+                <div class="panel-acciones">
+                  <input type="button" class="btn-guardar" [value]="guardando ? 'Guardando...' : 'Guardar cambios'" [disabled]="guardando" (click)="guardarEdicion()" />
+                  <input type="button" class="btn-cancelar" value="Cancelar" (click)="cancelarEdicion()" />
+                </div>
+              </div>
+            </td>
+          </tr>
+        }
+
+      } @empty {
+        <tr><td colspan="5">No hay personajes</td></tr>
+      }
+    </tbody>
+  </table>
 </div>
